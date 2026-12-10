@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>JMC Lingbot R6 版本更新通知（企微 / 公众号一键复制版）</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    padding: 24px 16px 64px;
+    background: #EFF3F9;
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif;
+    color: #1F2937;
+  }
+  .page-shell {
+    max-width: 780px;
+    margin: 0 auto;
+  }
+  .toolbar {
+    position: sticky;
+    top: 12px;
+    z-index: 20;
+    background: rgba(255, 255, 255, 0.97);
+    backdrop-filter: blur(8px);
+    border: 1px solid #DCE5F2;
+    border-radius: 12px;
+    padding: 14px 16px;
+    margin-bottom: 18px;
+    box-shadow: 0 8px 24px rgba(13, 43, 82, 0.08);
+  }
+  .toolbar-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+  }
+  .toolbar-row + .toolbar-row {
+    margin-top: 10px;
+    padding-top: 10px;
+    border-top: 1px dashed #E5ECF5;
+  }
+  .toolbar-label {
+    font-size: 12px;
+    font-weight: 600;
+    color: #4B5563;
+    margin-right: 4px;
+  }
+  .btn {
+    appearance: none;
+    border: 1px solid #D0DDF0;
+    background: #FFFFFF;
+    color: #1E3A5F;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 7px 13px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+  }
+  .btn:hover {
+    background: #F4F8FF;
+    border-color: #1677FF;
+    color: #1677FF;
+  }
+  .btn-primary {
+    background: #1677FF;
+    border-color: #1677FF;
+    color: #FFFFFF;
+  }
+  .btn-primary:hover {
+    background: #0958D9;
+    border-color: #0958D9;
+    color: #FFFFFF;
+  }
+  .btn-sm {
+    font-size: 12px;
+    font-weight: 500;
+    padding: 5px 10px;
+    border-radius: 6px;
+  }
+  .env-banner {
+    margin-top: 10px;
+    padding: 9px 12px;
+    border-radius: 8px;
+    font-size: 12.5px;
+    line-height: 1.55;
+    background: #ECFDF5;
+    border: 1px solid #A7F3D0;
+    color: #065F46;
+  }
+  .toast {
+    position: fixed;
+    left: 50%;
+    bottom: 28px;
+    transform: translateX(-50%) translateY(16px);
+    background: #0D2B52;
+    color: #FFFFFF;
+    padding: 10px 18px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 500;
+    box-shadow: 0 10px 28px rgba(13, 43, 82, 0.25);
+    opacity: 0;
+    pointer-events: none;
+    transition: all 0.2s ease;
+    z-index: 99;
+    max-width: 90vw;
+    text-align: center;
+  }
+  .toast.show {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+  .cover-card {
+    background: #FFFFFF;
+    border: 1px solid #DCE5F2;
+    border-radius: 12px;
+    padding: 16px;
+    margin-bottom: 18px;
+    box-shadow: 0 4px 16px rgba(13, 43, 82, 0.05);
+  }
+  .cover-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 10px;
+    flex-wrap: wrap;
+  }
+  .cover-title {
+    font-size: 13px;
+    font-weight: 600;
+    color: #0D2B52;
+  }
+  .cover-sub {
+    font-size: 12px;
+    color: #6B7280;
+    font-weight: 400;
+    margin-left: 6px;
+  }
+  .cover-card img {
+    width: 100%;
+    height: auto;
+    display: block;
+    border-radius: 8px;
+    border: 1px solid #E6EEF8;
+  }
+  .article-stage {
+    background: #FFFFFF;
+    border: 1px solid #DCE5F2;
+    border-radius: 12px;
+    padding: 28px 24px 36px;
+    box-shadow: 0 6px 22px rgba(13, 43, 82, 0.06);
+  }
+  .article-stage-head {
+    font-size: 12px;
+    color: #6B7280;
+    padding-bottom: 14px;
+    margin-bottom: 20px;
+    border-bottom: 1px dashed #E5ECF5;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  #copy-root {
+    max-width: 677px;
+    margin: 0 auto;
+  }
+</style>
+</head>
+<body>
+<div class="page-shell">
+
+  <div class="toolbar">
+    <div class="toolbar-row">
+      <button class="btn btn-primary" onclick="copyArticle(false)">📋 一键复制正文（图文同时复制，推荐）</button>
+      <button class="btn" onclick="copyArticle(true)">🖼️ 复制全部（含封面+图文）</button>
+      <button class="btn" onclick="copyPlainText()">📝 仅复制纯文本</button>
+    </div>
+    <div class="toolbar-row">
+      <span class="toolbar-label">单图备用复制 / 下载：</span>
+      <button class="btn btn-sm" onclick="copySingleImage('img-cover', '公众号封面')">📋 封面</button>
+      <a class="btn btn-sm" href="https://pherehouse.github.io/tempsite/assets/r6-cover.png" download="LingBot_R6版本更新通知_公众号封面.png">⬇️ 封面 PNG</a>
+      <button class="btn btn-sm" onclick="copySingleImage('img-artifact', '产物中心示意')">📋 产物中心</button>
+      <button class="btn btn-sm" onclick="copySingleImage('img-step1', '复制会话ID步骤1')">📋 步骤1</button>
+      <button class="btn btn-sm" onclick="copySingleImage('img-step2', '复制会话ID步骤2')">📋 步骤2</button>
+      <button class="btn btn-sm" onclick="copySingleImage('img-qr', '用户交流群二维码')">📋 群二维码</button>
+    </div>
+    <div class="env-banner">
+      ✅ <strong>HTTPS 公网图床已就绪</strong>：点击上方 <strong>「一键复制正文（图文同时复制）」</strong>，到企业微信 / 微信公众号编辑器直接 <strong>Cmd+V / Ctrl+V</strong>，文字、排版和全部图片会一次性粘贴并自动转存（封面图建议点「⬇️ 封面 PNG」上传到企微封面位）。
+    </div>
+  </div>
+
+  <!-- 封面独立区 -->
+  <div class="cover-card">
+    <div class="cover-header">
+      <div class="cover-title">公众号 / 企微图文封面<span class="cover-sub">1344 × 564（约 2.38:1）</span></div>
+      <div style="display:flex; gap:8px;">
+        <button class="btn btn-sm" onclick="copySingleImage('img-cover', '公众号封面')">复制封面图</button>
+        <a class="btn btn-sm" href="https://pherehouse.github.io/tempsite/assets/r6-cover.png" download="LingBot_R6版本更新通知_公众号封面.png">下载封面 PNG</a>
+      </div>
+    </div>
+    <img id="img-cover" crossorigin="anonymous" src="https://pherehouse.github.io/tempsite/assets/r6-cover.png" alt="JMC LingBot R6 版本更新通知封面" />
+  </div>
+
+  <!-- 正文复制区：全部内联 CSS + 绝对 HTTPS 图片地址，支持企微 / 公众号图文一次粘贴 -->
+  <div class="article-stage">
+    <div class="article-stage-head">
+      <span>正文预览区（677px 公众号排版 · 全内联样式 · HTTPS 图片链接）</span>
+      <span>可直接点上方按钮，或手动框选正文复制</span>
+    </div>
+
+    <section id="copy-root" style="font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', Arial, sans-serif; color: #2C3A4B; font-size: 15px; line-height: 1.8; letter-spacing: 0.3px;">
+
+      <!-- 导语卡片 -->
+      <section style="background-color: #F4F8FF; border-left: 4px solid #1677FF; border-radius: 6px; padding: 14px 16px; margin: 0 0 22px 0;">
+        <p style="margin: 0; font-size: 15px; line-height: 1.75; color: #1E2D40;">
+          <strong style="color: #0D2B52;">JMC Lingbot</strong> 将于 <strong style="color: #1677FF;">2026 年 12 月 11 日（周五）12:00–13:00</strong> 进行版本升级，升级期间可能出现短暂服务中断或响应异常，请大家尽量避开该时段使用。
+        </p>
+      </section>
+
+      <!-- 一、更新时间 -->
+      <section style="margin: 0 0 24px 0;">
+        <p style="margin: 0 0 12px 0; padding-bottom: 8px; border-bottom: 1px solid #E8EFF8; font-size: 17px; font-weight: bold; color: #0D2B52; line-height: 1.4;">
+          <span style="display: inline-block; width: 4px; height: 16px; background-color: #1677FF; border-radius: 2px; vertical-align: -2px; margin-right: 8px;"></span>🕐 一、更新时间
+        </p>
+        <section style="background-color: #F7FAFF; border: 1px solid #D8E7FF; border-radius: 8px; padding: 14px 16px;">
+          <p style="margin: 0 0 6px 0; font-size: 16px; font-weight: bold; color: #1677FF; line-height: 1.5;">
+            2026 年 12 月 11 日（周五）12:00–13:00
+          </p>
+          <p style="margin: 0; font-size: 14px; color: #4A5B70; line-height: 1.7;">
+            升级期间可能出现短暂服务中断或响应异常，请大家尽量避开该时段使用。
+          </p>
+        </section>
+      </section>
+
+      <!-- 二、本次更新内容 -->
+      <section style="margin: 0 0 26px 0;">
+        <p style="margin: 0 0 14px 0; padding-bottom: 8px; border-bottom: 1px solid #E8EFF8; font-size: 17px; font-weight: bold; color: #0D2B52; line-height: 1.4;">
+          <span style="display: inline-block; width: 4px; height: 16px; background-color: #1677FF; border-radius: 2px; vertical-align: -2px; margin-right: 8px;"></span>✨ 二、本次更新内容
+        </p>
+
+        <!-- 更新项 1 -->
+        <section style="background-color: #FAFCFF; border: 1px solid #E6EEF8; border-radius: 8px; padding: 14px 16px; margin: 0 0 14px 0;">
+          <p style="margin: 0 0 8px 0; font-size: 15px; font-weight: bold; color: #0D2B52; line-height: 1.5;">
+            <span style="display: inline-block; background-color: #1677FF; color: #FFFFFF; font-size: 12px; font-weight: bold; padding: 1px 7px; border-radius: 4px; margin-right: 7px; vertical-align: 1px;">01</span>新增「产物中心」，历史成果集中查找与复用
+          </p>
+          <p style="margin: 0 0 12px 0; font-size: 14.5px; color: #37475A; line-height: 1.75;">
+            左侧栏新增「产物中心」入口，自动汇总对话中生成的文档、网页、图片、音视频等文件，不再需要一条条翻找历史记录。支持按类型筛选和关键词搜索，可随时在线预览、收藏、下载或回到原对话，还能一键「添加到任务」，直接带着已有成果开启新对话继续完善。
+          </p>
+          <p style="margin: 0; text-align: center;">
+            <img id="img-artifact" crossorigin="anonymous" src="https://pherehouse.github.io/tempsite/assets/r6-artifact-center.png" alt="产物中心界面示意" style="max-width: 100%; height: auto; display: block; margin: 0 auto; border-radius: 6px; border: 1px solid #DFE8F5;" />
+          </p>
+          <p style="margin: 6px 0 0 0; text-align: center; font-size: 12px; color: #7C8BA1;">
+            ▲ 左侧栏进入「产物中心」，按类型筛选或搜索历史成果
+          </p>
+        </section>
+
+        <!-- 更新项 2 -->
+        <section style="background-color: #FAFCFF; border: 1px solid #E6EEF8; border-radius: 8px; padding: 14px 16px; margin: 0 0 12px 0;">
+          <p style="margin: 0 0 6px 0; font-size: 15px; font-weight: bold; color: #0D2B52; line-height: 1.5;">
+            <span style="display: inline-block; background-color: #1677FF; color: #FFFFFF; font-size: 12px; font-weight: bold; padding: 1px 7px; border-radius: 4px; margin-right: 7px; vertical-align: 1px;">02</span>新增「输入草稿」，离开页面不怕丢内容
+          </p>
+          <p style="margin: 0; font-size: 14.5px; color: #37475A; line-height: 1.75;">
+            在已有对话或新对话中写了一半的文字、上传到一半的文件都会自动暂存。无论是临时切去其他对话查资料、进产物中心找文件，还是刷新页面后返回，原有内容都会完整保留，回来就能接着编辑和发送，省去重复输入和重新上传的麻烦。
+          </p>
+        </section>
+
+        <!-- 更新项 3 -->
+        <section style="background-color: #FAFCFF; border: 1px solid #E6EEF8; border-radius: 8px; padding: 14px 16px; margin: 0 0 12px 0;">
+          <p style="margin: 0 0 6px 0; font-size: 15px; font-weight: bold; color: #0D2B52; line-height: 1.5;">
+            <span style="display: inline-block; background-color: #1677FF; color: #FFFFFF; font-size: 12px; font-weight: bold; padding: 1px 7px; border-radius: 4px; margin-right: 7px; vertical-align: 1px;">03</span>新增「长对话提醒」，让回答更聚焦
+          </p>
+          <p style="margin: 0; font-size: 14.5px; color: #37475A; line-height: 1.75;">
+            当同一个普通对话聊得较长（达到 50 轮、60 轮）时，输入框上方会出现轻提醒，提示你可根据需要开启新对话，减少过长历史内容带来的干扰、让后续回答更聚焦；若当前话题仍需延续，也可直接忽略或关闭提醒继续对话，不打断工作节奏。
+          </p>
+        </section>
+
+        <!-- 更新项 4 -->
+        <section style="background-color: #FAFCFF; border: 1px solid #E6EEF8; border-radius: 8px; padding: 14px 16px; margin: 0 0 12px 0;">
+          <p style="margin: 0 0 6px 0; font-size: 15px; font-weight: bold; color: #0D2B52; line-height: 1.5;">
+            <span style="display: inline-block; background-color: #1677FF; color: #FFFFFF; font-size: 12px; font-weight: bold; padding: 1px 7px; border-radius: 4px; margin-right: 7px; vertical-align: 1px;">04</span>已发送文件支持预览与下载，对照核对更省心
+          </p>
+          <p style="margin: 0; font-size: 14.5px; color: #37475A; line-height: 1.75;">
+            你在对话中上传并发送的文件，现在点击即可直接在线预览或下载保存。回看历史任务时，原始资料与 AI 回复可以随时对照核对，想再次使用也不必回本地文件夹翻找。
+          </p>
+        </section>
+
+        <!-- 更新项 5 -->
+        <section style="background-color: #FAFCFF; border: 1px solid #E6EEF8; border-radius: 8px; padding: 14px 16px; margin: 0;">
+          <p style="margin: 0 0 6px 0; font-size: 15px; font-weight: bold; color: #0D2B52; line-height: 1.5;">
+            <span style="display: inline-block; background-color: #1677FF; color: #FFFFFF; font-size: 12px; font-weight: bold; padding: 1px 7px; border-radius: 4px; margin-right: 7px; vertical-align: 1px;">05</span>录音转录支持 MP4 上传，视频语音也能直接转纪要
+          </p>
+          <p style="margin: 0; font-size: 14.5px; color: #37475A; line-height: 1.75;">
+            现在在录音转录中可直接上传 MP4 视频文件，系统会自动提取其中的语音内容进行转写与总结（仅识别视频中的语音，不识别视频画面）。整理会议录屏、线上培训回放时，无需再手动导出音频文件，一步即可生成文字纪要。
+          </p>
+        </section>
+      </section>
+
+      <!-- 三、问题反馈与交流 -->
+      <section style="margin: 0 0 22px 0;">
+        <p style="margin: 0 0 12px 0; padding-bottom: 8px; border-bottom: 1px solid #E8EFF8; font-size: 17px; font-weight: bold; color: #0D2B52; line-height: 1.4;">
+          <span style="display: inline-block; width: 4px; height: 16px; background-color: #1677FF; border-radius: 2px; vertical-align: -2px; margin-right: 8px;"></span>💬 三、问题反馈与交流
+        </p>
+
+        <p style="margin: 0 0 16px 0; font-size: 15px; color: #2C3A4B; line-height: 1.75;">
+          欢迎大家积极使用 <strong style="color: #0D2B52;">JMC Lingbot</strong>！使用过程中如遇到问题或有改进建议，欢迎通过以下方式反馈。
+        </p>
+
+        <!-- 1. 复制会话 ID -->
+        <p style="margin: 0 0 8px 0; font-size: 15px; font-weight: bold; color: #0D2B52;">
+          1. 复制会话 ID，方便问题排查
+        </p>
+        <p style="margin: 0 0 12px 0; font-size: 14.5px; color: #37475A; line-height: 1.75;">
+          如在对话过程中遇到问题，可通过左侧会话菜单点击对应对话右侧的「更多（⋮）」按钮，选择「复制会话ID」，并在反馈时提供，便于我们快速定位和排查问题。
+        </p>
+
+        <p style="margin: 0 0 6px 0; text-align: center;">
+          <img id="img-step1" crossorigin="anonymous" src="https://pherehouse.github.io/tempsite/assets/r6-copy-step1.png" alt="复制会话 ID 步骤 1" style="max-width: 320px; width: 100%; height: auto; display: block; margin: 0 auto; border-radius: 6px; border: 1px solid #DFE8F5;" />
+        </p>
+        <p style="margin: 0 0 14px 0; text-align: center; font-size: 12px; color: #7C8BA1;">
+          步骤 1：点击左侧对应对话右侧的「更多（⋮）」按钮
+        </p>
+
+        <p style="margin: 0 0 6px 0; text-align: center;">
+          <img id="img-step2" crossorigin="anonymous" src="https://pherehouse.github.io/tempsite/assets/r6-copy-step2.png" alt="复制会话 ID 步骤 2" style="max-width: 320px; width: 100%; height: auto; display: block; margin: 0 auto; border-radius: 6px; border: 1px solid #DFE8F5;" />
+        </p>
+        <p style="margin: 0 0 18px 0; text-align: center; font-size: 12px; color: #7C8BA1;">
+          步骤 2：在展开菜单中选择「复制会话ID」
+        </p>
+
+        <!-- 2. 加入用户交流群 -->
+        <p style="margin: 0 0 8px 0; font-size: 15px; font-weight: bold; color: #0D2B52;">
+          2. 加入用户交流群
+        </p>
+        <p style="margin: 0 0 12px 0; font-size: 14.5px; color: #37475A; line-height: 1.75;">
+          欢迎扫描下方二维码，加入 <strong style="color: #0D2B52;">JMC Lingbot 企业微信用户交流群</strong>，交流使用经验、反馈问题及改进建议。
+        </p>
+
+        <section style="text-align: center; background-color: #FAFCFF; border: 1px solid #E6EEF8; border-radius: 8px; padding: 16px; margin: 0 0 16px 0;">
+          <p style="margin: 0;">
+            <img id="img-qr" crossorigin="anonymous" src="https://pherehouse.github.io/tempsite/assets/r6-group-qr.jpg" alt="JMC Lingbot 企业微信用户交流群二维码" style="width: 196px; max-width: 100%; height: auto; display: block; margin: 0 auto; border-radius: 4px;" />
+          </p>
+          <p style="margin: 8px 0 0 0; font-size: 12px; color: #7C8BA1;">
+            扫码加入 JMC Lingbot 企业微信用户交流群
+          </p>
+        </section>
+
+        <!-- 反馈邮箱 -->
+        <section style="background-color: #F4F8FF; border-radius: 6px; padding: 12px 16px; margin: 0 0 16px 0;">
+          <p style="margin: 0; font-size: 14.5px; color: #1E2D40;">
+            <strong style="color: #0D2B52;">📧 反馈邮箱：</strong><a href="mailto:lingbot@jmc.com.cn" style="color: #1677FF; text-decoration: underline; font-weight: bold;">lingbot@jmc.com.cn</a>
+          </p>
+        </section>
+
+        <p style="margin: 0 0 6px 0; font-size: 14.5px; color: #37475A; line-height: 1.75;">
+          我们将持续关注大家的使用反馈，不断优化产品功能与体验。
+        </p>
+        <p style="margin: 0 0 14px 0; font-size: 14.5px; color: #37475A; line-height: 1.75;">
+          感谢大家的理解与支持！
+        </p>
+        <p style="margin: 0; text-align: right; font-size: 15px; font-weight: bold; color: #0D2B52;">
+          JMC Lingbot 团队
+        </p>
+      </section>
+
+    </section>
+  </div>
+</div>
+
+<div id="toast" class="toast"></div>
+
+<script>
+  function showToast(msg, duration = 3000) {
+    const el = document.getElementById('toast');
+    el.textContent = msg;
+    el.classList.add('show');
+    clearTimeout(window.__toastTimer);
+    window.__toastTimer = setTimeout(() => el.classList.remove('show'), duration);
+  }
+
+  function buildCopyContainer(includeCover) {
+    const wrapper = document.createElement('section');
+    if (includeCover) {
+      const coverP = document.createElement('p');
+      coverP.setAttribute('style', 'margin: 0 0 18px 0; text-align: center;');
+      const coverImg = document.createElement('img');
+      coverImg.src = 'https://pherehouse.github.io/tempsite/assets/r6-cover.png';
+      coverImg.alt = 'JMC LingBot R6 版本更新通知封面';
+      coverImg.setAttribute('style', 'max-width: 100%; height: auto; display: block; margin: 0 auto; border-radius: 8px;');
+      coverP.appendChild(coverImg);
+      wrapper.appendChild(coverP);
+    }
+    const clone = document.getElementById('copy-root').cloneNode(true);
+    clone.removeAttribute('id');
+    clone.querySelectorAll('img').forEach(img => {
+      img.removeAttribute('id');
+      img.removeAttribute('crossorigin');
+    });
+    wrapper.appendChild(clone);
+    return wrapper;
+  }
+
+  function fallbackCopyElement(el) {
+    const host = document.createElement('div');
+    host.style.position = 'fixed';
+    host.style.left = '0';
+    host.style.top = '0';
+    host.style.opacity = '0.01';
+    host.style.pointerEvents = 'none';
+    host.style.zIndex = '-1';
+    host.style.background = '#FFFFFF';
+    host.appendChild(el);
+    document.body.appendChild(host);
+    const range = document.createRange();
+    range.selectNodeContents(host);
+    const sel = window.getSelection();
+    sel.removeAllRanges();
+    sel.addRange(range);
+    let ok = false;
+    try {
+      ok = document.execCommand('copy');
+    } catch (e) {
+      ok = false;
+    }
+    sel.removeAllRanges();
+    document.body.removeChild(host);
+    return ok;
+  }
+
+  async function copyArticle(includeCover) {
+    const container = buildCopyContainer(includeCover);
+    const htmlStr = container.innerHTML;
+    const plainStr = container.innerText.trim();
+    const label = includeCover ? '全文（含封面与全部图片）' : '正文（含样式与全部图片）';
+
+    if (navigator.clipboard && window.ClipboardItem) {
+      try {
+        await navigator.clipboard.write([
+          new ClipboardItem({
+            'text/html': new Blob([htmlStr], { type: 'text/html' }),
+            'text/plain': new Blob([plainStr], { type: 'text/plain' })
+          })
+        ]);
+        showToast('✅ 已复制' + label + '，直接到企微编辑器按 Cmd+V 即可');
+        return;
+      } catch (err) {
+        // fallback below
+      }
+    }
+
+    if (fallbackCopyElement(container)) {
+      showToast('✅ 已复制' + label + '，直接到企微编辑器按 Cmd+V 即可');
+    } else {
+      showToast('复制受浏览器限制，请在下方正文区手动框选复制');
+    }
+  }
+
+  async function copyPlainText() {
+    const text = document.getElementById('copy-root').innerText.trim();
+    await navigator.clipboard.writeText(text);
+    showToast('已复制纯文本');
+  }
+
+  function imageToPngBlob(imgEl) {
+    return new Promise((resolve, reject) => {
+      const canvas = document.createElement('canvas');
+      canvas.width = imgEl.naturalWidth;
+      canvas.height = imgEl.naturalHeight;
+      const ctx = canvas.getContext('2d');
+      ctx.drawImage(imgEl, 0, 0);
+      canvas.toBlob((blob) => {
+        if (blob) resolve(blob);
+        else reject(new Error('toBlob failed'));
+      }, 'image/png');
+    });
+  }
+
+  async function copySingleImage(imgId, label) {
+    const imgEl = document.getElementById(imgId);
+    if (!imgEl) return;
+    try {
+      const blob = await imageToPngBlob(imgEl);
+      await navigator.clipboard.write([new ClipboardItem({ 'image/png': blob })]);
+      showToast('✅ 已复制「' + label + '」原生 PNG，按 Cmd+V 即可粘贴');
+    } catch (err) {
+      showToast('请右键该图片选择「复制图片」');
+    }
+  }
+</script>
+</body>
+</html>
