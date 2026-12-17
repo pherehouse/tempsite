@@ -1,507 +1,630 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>JMC版本更新通知</title>
-<style>
-  * { box-sizing: border-box; }
-  body {
-    margin: 0;
-    padding: 24px 16px 64px;
-    background: #EFF3F9;
-    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif;
-    color: #1F2937;
-  }
-  .page-shell {
-    max-width: 780px;
-    margin: 0 auto;
-  }
-  .toolbar {
-    position: sticky;
-    top: 12px;
-    z-index: 20;
-    background: rgba(255, 255, 255, 0.97);
-    backdrop-filter: blur(8px);
-    border: 1px solid #DCE5F2;
-    border-radius: 12px;
-    padding: 14px 16px;
-    margin-bottom: 18px;
-    box-shadow: 0 8px 24px rgba(13, 43, 82, 0.08);
-  }
-  .toolbar-row {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 8px;
-  }
-  .toolbar-row + .toolbar-row {
-    margin-top: 10px;
-    padding-top: 10px;
-    border-top: 1px dashed #E5ECF5;
-  }
-  .toolbar-label {
-    font-size: 12px;
-    font-weight: 600;
-    color: #4B5563;
-    margin-right: 4px;
-  }
-  .btn {
-    appearance: none;
-    border: 1px solid #D0DDF0;
-    background: #FFFFFF;
-    color: #1E3A5F;
-    font-size: 13px;
-    font-weight: 600;
-    padding: 7px 13px;
-    border-radius: 8px;
-    cursor: pointer;
-    transition: all 0.15s ease;
-    text-decoration: none;
-    display: inline-flex;
-    align-items: center;
-    gap: 5px;
-  }
-  .btn:hover {
-    background: #F4F8FF;
-    border-color: #1677FF;
-    color: #1677FF;
-  }
-  .btn-primary {
-    background: #1677FF;
-    border-color: #1677FF;
-    color: #FFFFFF;
-  }
-  .btn-primary:hover {
-    background: #0958D9;
-    border-color: #0958D9;
-    color: #FFFFFF;
-  }
-  .btn-sm {
-    font-size: 12px;
-    font-weight: 500;
-    padding: 5px 10px;
-    border-radius: 6px;
-  }
-  .env-banner {
-    margin-top: 10px;
-    padding: 9px 12px;
-    border-radius: 8px;
-    font-size: 12.5px;
-    line-height: 1.55;
-    background: #ECFDF5;
-    border: 1px solid #A7F3D0;
-    color: #065F46;
-  }
-  .toast {
-    position: fixed;
-    left: 50%;
-    bottom: 28px;
-    transform: translateX(-50%) translateY(16px);
-    background: #0D2B52;
-    color: #FFFFFF;
-    padding: 10px 18px;
-    border-radius: 999px;
-    font-size: 13px;
-    font-weight: 500;
-    box-shadow: 0 10px 28px rgba(13, 43, 82, 0.25);
-    opacity: 0;
-    pointer-events: none;
-    transition: all 0.2s ease;
-    z-index: 99;
-    max-width: 90vw;
-    text-align: center;
-  }
-  .toast.show {
-    opacity: 1;
-    transform: translateX(-50%) translateY(0);
-  }
-  .cover-card {
-    background: #FFFFFF;
-    border: 1px solid #DCE5F2;
-    border-radius: 12px;
-    padding: 16px;
-    margin-bottom: 18px;
-    box-shadow: 0 4px 16px rgba(13, 43, 82, 0.05);
-  }
-  .cover-header {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 10px;
-    margin-bottom: 10px;
-    flex-wrap: wrap;
-  }
-  .cover-title {
-    font-size: 13px;
-    font-weight: 600;
-    color: #0D2B52;
-  }
-  .cover-sub {
-    font-size: 12px;
-    color: #6B7280;
-    font-weight: 400;
-    margin-left: 6px;
-  }
-  .cover-card img {
-    width: 100%;
-    height: auto;
-    display: block;
-    border-radius: 8px;
-    border: 1px solid #E6EEF8;
-  }
-  .article-stage {
-    background: #FFFFFF;
-    border: 1px solid #DCE5F2;
-    border-radius: 12px;
-    padding: 28px 24px 36px;
-    box-shadow: 0 6px 22px rgba(13, 43, 82, 0.06);
-  }
-  .article-stage-head {
-    font-size: 12px;
-    color: #6B7280;
-    padding-bottom: 14px;
-    margin-bottom: 20px;
-    border-bottom: 1px dashed #E5ECF5;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 8px;
-  }
-  #copy-root {
-    max-width: 677px;
-    margin: 0 auto;
-  }
-</style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>打磨近一年，让 AI 和团队秒懂需求的 PRD Skills 开源了</title>
+  <meta name="description" content="介绍并开源面向 AI 原生研发的 PRD Skill：prd-go。" />
+  <meta property="og:title" content="打磨近一年，让 AI 和团队秒懂需求的 PRD Skills 开源了" />
+  <meta property="og:description" content="面向 AI 原生研发的 PRD Skill（prd-go）：前置意图门禁、EARS 语法验收、AI Eval 评测样例、拆层与渐进式披露。" />
+  <meta property="og:image" content="https://pherehouse.github.io/tempsite/assets/cover.jpg" />
+  <style>
+    :root {
+      --bg: #fafaf8;
+      --surface: #ffffff;
+      --surface-soft: #f4f4f0;
+      --text: #1c1917;
+      --text-secondary: #57534e;
+      --text-muted: #78716c;
+      --border: #e7e5e0;
+      --accent: #1d4ed8;
+      --accent-soft: #eff6ff;
+      --accent-border: #bfdbfe;
+      --code-bg: #18181b;
+      --code-text: #f4f4f5;
+      --radius: 12px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Microsoft YaHei", sans-serif;
+      font-size: 16px;
+      line-height: 1.85;
+      letter-spacing: 0.01em;
+      padding-bottom: 72px;
+    }
+
+    .progress-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 3px;
+      width: 0%;
+      background: linear-gradient(90deg, #1d4ed8, #3b82f6);
+      z-index: 100;
+      transition: width 0.08s linear;
+    }
+
+    .container {
+      max-width: 740px;
+      margin: 0 auto;
+      padding: 28px 20px 0;
+    }
+
+    .hero {
+      margin-bottom: 32px;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .tag {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--accent);
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      padding: 2px 10px;
+      border-radius: 999px;
+    }
+
+    h1 {
+      font-size: clamp(24px, 5vw, 34px);
+      line-height: 1.3;
+      font-weight: 750;
+      letter-spacing: -0.02em;
+      margin-bottom: 12px;
+      color: #0c0a09;
+    }
+
+    .meta {
+      font-size: 13px;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+
+    .cover-wrap {
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      box-shadow: 0 6px 24px rgba(0, 0, 0, 0.05);
+    }
+
+    .cover-wrap img {
+      display: block;
+      width: 100%;
+      height: auto;
+      cursor: zoom-in;
+    }
+
+    .article {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: clamp(22px, 4.5vw, 44px);
+      box-shadow: 0 2px 12px rgba(0, 0, 0, 0.025);
+    }
+
+    .article p {
+      margin-bottom: 18px;
+      color: var(--text);
+    }
+
+    .article h2 {
+      font-size: clamp(20px, 3.8vw, 24px);
+      line-height: 1.4;
+      font-weight: 700;
+      margin: 40px 0 18px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+      color: #0c0a09;
+    }
+
+    .article h3 {
+      font-size: 18px;
+      line-height: 1.45;
+      font-weight: 680;
+      margin: 30px 0 14px;
+      color: #1c1917;
+    }
+
+    .article ul {
+      margin: 0 0 18px 20px;
+    }
+
+    .article li {
+      margin-bottom: 10px;
+      padding-left: 2px;
+    }
+
+    .article a {
+      color: var(--accent);
+      text-decoration: none;
+      border-bottom: 1px solid rgba(29, 78, 216, 0.3);
+      word-break: break-all;
+    }
+
+    .article a:hover {
+      border-bottom-color: var(--accent);
+    }
+
+    .article code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.88em;
+      background: var(--surface-soft);
+      color: #b91c1c;
+      padding: 2px 6px;
+      border-radius: 5px;
+    }
+
+    .install-box {
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      border-radius: var(--radius);
+      padding: 16px 18px;
+      margin: 18px 0 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .install-text {
+      font-size: 14.5px;
+      font-weight: 500;
+      color: #1e3a8a;
+      word-break: break-all;
+      flex: 1 1 240px;
+    }
+
+    .copy-btn {
+      appearance: none;
+      border: 1px solid var(--accent);
+      background: var(--accent);
+      color: #fff;
+      font-size: 13px;
+      font-weight: 500;
+      padding: 7px 14px;
+      border-radius: 8px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: opacity 0.15s;
+    }
+
+    .copy-btn:active {
+      opacity: 0.85;
+    }
+
+    blockquote {
+      margin: 18px 0 20px;
+      padding: 14px 18px;
+      background: var(--surface-soft);
+      border-left: 3.5px solid var(--accent);
+      border-radius: 0 var(--radius) var(--radius) 0;
+      color: var(--text-secondary);
+      font-size: 15px;
+    }
+
+    blockquote p:last-child,
+    blockquote ul:last-child {
+      margin-bottom: 0;
+    }
+
+    blockquote ul {
+      margin-top: 8px;
+      margin-bottom: 0;
+    }
+
+    pre {
+      background: var(--code-bg);
+      color: var(--code-text);
+      border-radius: var(--radius);
+      padding: 16px 18px;
+      overflow-x: auto;
+      margin: 18px 0 22px;
+      font-size: 13.5px;
+      line-height: 1.65;
+    }
+
+    pre code {
+      background: transparent;
+      color: inherit;
+      padding: 0;
+      font-size: inherit;
+    }
+
+    figure {
+      margin: 24px 0 26px;
+    }
+
+    figure img {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.04);
+      cursor: zoom-in;
+    }
+
+    figcaption {
+      margin-top: 8px;
+      font-size: 13px;
+      color: var(--text-muted);
+      text-align: center;
+    }
+
+    hr {
+      border: none;
+      border-top: 1px solid var(--border);
+      margin: 30px 0;
+    }
+
+    .cta-card {
+      margin-top: 28px;
+      padding: 20px;
+      border-radius: var(--radius);
+      background: linear-gradient(135deg, #eff6ff 0%, #f8fafc 100%);
+      border: 1px solid var(--accent-border);
+    }
+
+    .cta-card p:last-child {
+      margin-bottom: 0;
+    }
+
+    .footer {
+      text-align: center;
+      font-size: 12.5px;
+      color: var(--text-muted);
+      margin-top: 28px;
+    }
+
+    /* Lightbox */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(12, 10, 9, 0.88);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 200;
+      cursor: zoom-out;
+    }
+
+    .lightbox.open {
+      display: flex;
+    }
+
+    .lightbox img {
+      max-width: 100%;
+      max-height: 92vh;
+      border-radius: 8px;
+      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.45);
+    }
+  </style>
 </head>
 <body>
-<div class="page-shell">
+  <div class="progress-bar" id="progressBar"></div>
 
-  <div class="toolbar">
-    <div class="toolbar-row">
-      <button class="btn btn-primary" onclick="copyArticle(false)">📋 一键复制正文（图文同时复制，推荐）</button>
-      <button class="btn" onclick="copyArticle(true)">🖼️ 复制全部（含封面+图文）</button>
-      <button class="btn" onclick="copyPlainText()">📝 仅复制纯文本</button>
-    </div>
-    <div class="toolbar-row">
-      <span class="toolbar-label">单图备用复制 / 下载：</span>
-      <button class="btn btn-sm" onclick="copySingleImage('img-cover', '公众号封面')">📋 封面</button>
-      <a class="btn btn-sm" href="https://pherehouse.github.io/tempsite/assets/r6-cover.png" download="LingBot_R6版本更新通知_公众号封面.png">⬇️ 封面 PNG</a>
-      <button class="btn btn-sm" onclick="copySingleImage('img-artifact', '产物中心示意')">📋 产物中心</button>
-      <button class="btn btn-sm" onclick="copySingleImage('img-step1', '复制会话ID步骤1')">📋 步骤1</button>
-      <button class="btn btn-sm" onclick="copySingleImage('img-step2', '复制会话ID步骤2')">📋 步骤2</button>
-      <button class="btn btn-sm" onclick="copySingleImage('img-qr', '用户交流群二维码')">📋 群二维码</button>
-    </div>
-    <div class="env-banner">
-      ✅ <strong>HTTPS 公网图床已就绪</strong>：点击上方 <strong>「一键复制正文（图文同时复制）」</strong>，到企业微信 / 微信公众号编辑器直接 <strong>Cmd+V / Ctrl+V</strong>，文字、排版和全部图片会一次性粘贴并自动转存（封面图建议点「⬇️ 封面 PNG」上传到企微封面位）。
-    </div>
-  </div>
-
-  <!-- 封面独立区 -->
-  <div class="cover-card">
-    <div class="cover-header">
-      <div class="cover-title">公众号 / 企微图文封面<span class="cover-sub">1344 × 564（约 2.38:1）</span></div>
-      <div style="display:flex; gap:8px;">
-        <button class="btn btn-sm" onclick="copySingleImage('img-cover', '公众号封面')">复制封面图</button>
-        <a class="btn btn-sm" href="https://pherehouse.github.io/tempsite/assets/r6-cover.png" download="LingBot_R6版本更新通知_公众号封面.png">下载封面 PNG</a>
+  <div class="container">
+    <header class="hero">
+      <div class="tags">
+        <span class="tag">AI-PM</span>
+        <span class="tag">PRD</span>
+        <span class="tag">prd-go</span>
+        <span class="tag">开源</span>
       </div>
-    </div>
-    <img id="img-cover" crossorigin="anonymous" src="https://pherehouse.github.io/tempsite/assets/r6-cover.png" alt="JMC LingBot R6 版本更新通知封面" />
+      <h1>打磨近一年，让 AI 和团队秒懂需求的 PRD Skills 开源了</h1>
+      <div class="meta">
+        <span>2026-12-06</span>
+        <span>·</span>
+        <span>面向 AI 原生研发的 PRD Skill</span>
+      </div>
+      <div class="cover-wrap">
+        <img src="assets/cover.jpg" alt="prd-go 封面" class="zoomable" />
+      </div>
+    </header>
+
+    <main class="article">
+      <p>现在大家在工作中都在用 AI 辅助各类事情——从画原型、出设计，到写代码、生成测试用例和整理文档，我自己偶尔也会用 AI 写点代码。但磨合下来发现：各环节的执行变快了，需求理解偏差和返工却没少。不管是交给设计和研发测试同事接手，还是直接喂给各类 AI 工具，满屏“快速响应、友好提示”的 PRD 只要没写清边界，最后都会变成返工。</p>
+
+      <p>年初刚接触 Skill 时，我也试过网上现成的 PRD Skill，大多水土不服，模板过重，或者脱离真实产研协作。于是干脆自己写了初版，和团队内部的开发同事反复沟通、根据他们看文档和落地时的真实反馈打磨了很多版，前前后后稳定输出过几十份 PRD。后来又结合 SDD（规范驱动开发）、Harness 工程（AI 自动化护栏与测试体系）、Anthropic 公开的 AI-Native 开发流程以及 Obsidian 工作流重新梳理了一遍，整理出这版 <strong><code>prd-go</code></strong>，今天完整开源：</p>
+
+      <ul>
+        <li><strong>GitHub 地址</strong>：<a href="https://github.com/pherehouse/phereSkills" target="_blank" rel="noopener">https://github.com/pherehouse/phereSkills</a></li>
+      </ul>
+
+      <p>安装方式很简单，直接把下面这句话发给你的 Agent（如 Claude Code、Antigravity、Codex、Cursor，以及 WorkBuddy、豆包工作、千问办公等支持 Skill 的工具都适用）：</p>
+
+      <div class="install-box">
+        <div class="install-text" id="installPrompt">帮我安装这个 Skill：https://github.com/pherehouse/phereSkills</div>
+        <button class="copy-btn" type="button" id="copyBtn">复制指令</button>
+      </div>
+
+      <p>也可以手动把 <code>prd-go</code> 放进全局 Skills 目录（如 <code>~/.agents/skills/prd-go/</code>）。如果你只是想先让 AI 用起来，加载完丢一段想法、会议纪要或旧 PRD 过去，敲 <code>/prd-go</code> 就能直接跑。如果你想了解这套 Skill 背后的设计考量和写作思维，可以接着往下看。</p>
+
+      <h2>一. 为什么 AI 时代，写好 PRD 反而更重要</h2>
+
+      <p>现在不少人觉得，AI 都能直接做原型写代码了，是不是不用再认真写 PRD 了。真跑过几个项目就会发现，恰恰相反，把 PRD 写好在当下反而更关键：</p>
+
+      <ul>
+        <li><strong>业务和团队内部好对齐</strong>：把目标、范围和本期不做（Non-goals）提前落到纸面，业务方和设计研发测试看同一份结论，不用靠口头传话，评审和上线少扯皮。</li>
+        <li><strong>下游好执行，大幅减少返工</strong>：规则、状态和异常兜底写清楚了，不管是同事接手还是交给 AI 辅助干活，都能一次做准，不用测出问题再反复补洞。</li>
+        <li><strong>打通后续自动化</strong>：结构化的规则和编号验收标准，可以直接转成自动化测试用例和 AI 评测集，把需求、实现和验收连成闭环。</li>
+        <li><strong>沉淀长期上下文</strong>：项目隔半年再迭代，或者换新人和新的 Agent 接手，一份干净的 PRD 就是最可靠的单一事实源，一眼能看懂当初为什么这么定。</li>
+      </ul>
+
+      <p>但传统 PRD 过去默认只写给“人”看，<strong>从来没把 AI 当成阅读对象。</strong></p>
+
+      <p>人读文档，可以看截图猜交互、开会靠口头补齐上下文。但当你把同一份 PRD 交给 AI 去出设计，或者写代码和生成测试用例时，那些“默认人会懂”的省略、模糊词和大段背景，全都会变成误差来源。</p>
+
+      <p><code>prd-go</code> 的所有设计，都为了让 <strong>AI 正式成为 PRD 的阅读对象，同时不牺牲人的阅读效率。</strong></p>
+
+      <figure>
+        <img src="assets/01-shared-contract.jpg" alt="一份 PRD，供产品团队与 AI 共同理解" loading="lazy" class="zoomable" />
+        <figcaption>一份 PRD，供产品团队与 AI 共同理解（点击图片可放大）</figcaption>
+      </figure>
+
+      <h3>1. 前置“意图门禁”，对齐后再动笔</h3>
+
+      <p>很多需求写偏，是因为发起人只丢了一句模糊想法，AI 就顺着半句话展开了三千字隐性假设。参考 Anthropic《AI-Native SDLC Playbook》里的 <code>intent.md</code> 思路，<code>prd-go</code> 启动后不直接写正文，而是先核对 4 项最小意图：</p>
+
+      <ul>
+        <li><strong>问题（Problem）</strong>：谁在什么场景下遇到什么卡点。</li>
+        <li><strong>预期结果（Proposed Outcome）</strong>：做到什么程度算完成。</li>
+        <li><strong>影响对象与系统（Affected Users &amp; Systems）</strong>：涉及哪些角色、页面、服务和数据。</li>
+        <li><strong>约束与本期不做（Constraints &amp; Non-goals）</strong>：红线在哪，本期明确不做什么。</li>
+      </ul>
+
+      <p>如果有尚未拍板的业务取舍，再按需补充待决项（Open Questions）。</p>
+
+      <p>为了避免目录里堆满一次性文件，这一步默认在对话里完成。想法模糊时，用 1 到 2 轮带推荐选项的追问把 4 要素对齐，直接进入功能 PRD。如果已经给了会议纪要或原型，复述确认事实后直接编写。只有在明确需要“先出一页纸对齐方向”时，才单独落盘一份 <code>intent.md</code>。</p>
+
+      <hr />
+
+      <h3>2. 用 EARS 语法拆分正常流、状态与异常</h3>
+
+      <p>意图对齐之后，真正决定文档质量的，是规则本身有没有歧义。平时写 PRD 最容易把“当……时”“如果……”“在……下”混用，正常流程、状态限制和报错兜底全揉在一段话里，研发容易漏看，测试难拆用例，AI 也容易遗漏异常分支。</p>
+
+      <p>这里引入了 <strong>EARS</strong>（Easy Approach to Requirements Syntax，简易需求语法）。它最早由罗尔斯·罗伊斯（Rolls-Royce）的工程师团队在 2009 年提出，最初用来给航空发动机这类高可靠系统写需求，核心是用极简的固定句式约束自然语言。2025 年 7 月，亚马逊云科技（AWS）推出主打“规范驱动开发”的 AI 编程工具 <strong>Kiro</strong>，将 EARS 选为默认需求验收语法，这套写法随即在 AI 研发圈普及开来。</p>
+
+      <p>EARS 要求先写条件、后写响应，且主语必须是系统、模块或 Agent，所有规则严格归入 5 种句式：</p>
+
+      <ul>
+        <li><strong>普遍型</strong>：<code>&lt;系统&gt;</code> <strong>应当</strong> <code>&lt;全局规则&gt;</code>。（安全、精度、权限底线）</li>
+        <li><strong>事件驱动（When）</strong>：<strong>当</strong> <code>&lt;触发事件&gt;</code> <strong>时</strong>，<code>&lt;系统&gt;</code> <strong>应当</strong> <code>&lt;正常响应&gt;</code>。（正常主流程）</li>
+        <li><strong>状态驱动（While）</strong>：<strong>在</strong> <code>&lt;持续状态&gt;</code> <strong>期间</strong>，<code>&lt;系统&gt;</code> <strong>应当</strong> <code>&lt;状态响应&gt;</code>。（提交中防连点、冻结态、非工作时间）</li>
+        <li><strong>异常兜底（If...then）</strong>：<strong>如果</strong> <code>&lt;异常/超时/越界&gt;</code>，<strong>那么</strong> <code>&lt;系统&gt;</code> <strong>应当</strong> <code>&lt;兜底响应&gt;</code>。（报错、超时、降级、转人工）</li>
+        <li><strong>可选特性（Where）</strong>：<strong>在开启/具备</strong> <code>&lt;配置/版本/标签&gt;</code> <strong>的情况下</strong>，<code>&lt;系统&gt;</code> <strong>应当</strong> <code>&lt;差异响应&gt;</code>。（多租户、灰度开关、VIP 权益）</li>
+      </ul>
+
+      <p>同一条客服需求，传统写法和 EARS 写法的差距非常直观：</p>
+
+      <blockquote>
+        <p><strong>常见写法</strong>：用户提问时，AI 客服根据知识库快速给出友好、准确的回复，不会回答就转人工。</p>
+        <p><strong><code>prd-go</code> 写法</strong>：</p>
+        <ul>
+          <li><strong>AC-1</strong> 当用户发送消息且知识库最高相似度 ≥ 0.75 时，AI 客服系统应当在 3 秒内返回首字响应，并在末尾附带来源文档标题。</li>
+          <li><strong>AC-2</strong> 在 AI 流式生成回复期间，前端发送按钮应当切换为“停止生成”，禁止重复提交请求。</li>
+          <li><strong>AC-3</strong> 如果大模型接口超过 10 秒未返回或返回 5xx 错误，那么系统应当提示“系统繁忙，正在转接人工”并自动触发人工路由。</li>
+        </ul>
+      </blockquote>
+
+      <p>“快速、友好、合理、适当”这类不可测试词全部禁用，每条验收标准（AC，Acceptance Criteria）都带唯一编号（<code>AC-1</code>、<code>AC-2</code>）。下游无论是研发拆任务、测试按用户场景写 <strong>BDD（行为驱动测试）</strong> 用例，还是交由 AI 编程助手按 <strong>TDD（测试驱动开发，先写测试再写代码）</strong> 自我验证，都能一一对应。</p>
+
+      <p>遇到旧功能迭代时，规范还要求写清<strong>历史存量数据与进行中任务的兼容处理</strong>——比如改版对话卡片后老会话如何展示、调整额度策略后当天已超额用户如何过渡，把评审会上最常扯皮的细节提前落定。</p>
+
+      <hr />
+
+      <h3>3. 确定性归 EARS，概率性归 Eval 样例表</h3>
+
+      <p>EARS 能锁死确定性规则，但到了 AI 产品上，大模型和 Agent 的输出是概率性的，不能要求每次吐出来的字一字不差。</p>
+
+      <p>因此 <code>prd-go</code> 把 AI 功能的验收拆成两条线：</p>
+
+      <ul>
+        <li><strong>确定性规则</strong>（路由、字段、权限、超时降级）：继续用 EARS + <code>AC-x</code> 精确验收。</li>
+        <li><strong>非确定性生成质量</strong>：在验收标准里附一张 3 到 5 行的 <strong>AI 评测样例表（<code>EVAL-1</code>、<code>EVAL-2</code>）</strong>，包含三列：<strong>输入场景与上下文 | 通过标准 | 禁止红线</strong>。算法拿去调优，测试拿去建初始 <strong>Eval（针对大模型输出质量的自动化评测）</strong> 评测集。</li>
+      </ul>
+
+      <figure>
+        <img src="assets/02-acceptance.jpg" alt="确定性规则逐条验收，生成质量通过样例评测" loading="lazy" class="zoomable" />
+        <figcaption>确定性规则逐条验收，生成质量通过样例评测</figcaption>
+      </figure>
+
+      <p>同时，针对 AI 产品上线的高频风险，补充了三项必查边界：</p>
+      <ul>
+        <li>写入、发送、删除、扣费等不可逆外部动作，必须明确自主执行或<strong>人工确认（HITL，即关键节点暂停交由人确认）</strong>，以及撤销方式；</li>
+        <li>多步 Agent 与模型调用，必须明确<strong>响应/超时阈值、最大执行步数和降级方案</strong>；</li>
+        <li>明确模型可读的<strong>数据与权限范围</strong>，严禁越权和编造条款。</li>
+      </ul>
+
+      <hr />
+
+      <h3>4. 顺应大模型注意力：拆层、YAML 与渐进式披露</h3>
+
+      <p>文档和 Skill 本身的组织方式同样直接影响产出质量，关键在于<strong>顺应大模型的注意力机制（Attention）</strong>。上下文里一旦塞满无关规则和长篇大论，模型的注意力就会被稀释，开始漏细节、丢约束甚至产生幻觉。只把当前任务最相关的信息精准放进上下文，模型才能真正聚焦，人读起来也更省心。</p>
+
+      <p>落在具体设计上有四处体现：</p>
+
+      <p><strong>一是主 PRD 与功能 PRD 拆层。</strong> 动辄大几十页的巨型 PRD，更适合人用来建立产品全貌，却不适合一次塞给 AI。平时新增或迭代一个小功能，AI 根本没必要把整份完整 PRD 从头读到尾，读多了反而容易抓不住这次到底要改什么。<code>prd-go</code> 因此把文档拆成两层：主 PRD 保留完整产品定位、全局规则和功能索引，具体需求全部拆成小而完整的功能 PRD。执行单个需求时，AI 只需读对应的功能 PRD，碰到跨模块规则再按索引去查主 PRD。</p>
+
+      <p><strong>二是统一的轻量 YAML。</strong> YAML 可以理解成贴在 Markdown 文档最顶部的一张“属性标签卡片”，用极简的 <code>键: 值</code> 纯文本格式记录元数据。在 <code>prd-go</code> 里，不管是主 PRD、功能 PRD 还是按需生成的 <code>intent.md</code>，头部都统一带这样几行属性：</p>
+
+      <pre><code>---
+title: 智能客服转人工 PRD
+type: prd
+version: V1.0
+date: 2026-12-06
+status: draft
+summary: 明确知识库低置信度与接口异常时的转人工规则及验收标准。
+---</code></pre>
+
+      <p>在 <strong>Obsidian</strong> 里，它会自动渲染成可视化的属性面板，配合 <code>[[双链]]</code> 与列表视图，整个产品库里哪些需求还在起草，哪些已经待开发或已完成，一目了然；对 <strong>Agent</strong> 来说，无需通读几千字正文，扫一眼卡片就能识别文档类型、当前阶段和核心摘要。</p>
+
+      <p><strong>三是 Skill 目录的渐进式披露（Progressive Disclosure）。</strong> 整个 <code>prd-go</code> 按需加载，不一次灌入全部规范：</p>
+
+      <pre><code>prd-go/
+├── SKILL.md                    # 入口：共同原则 + 意图检查 + 场景路由
+├── agents/
+│   └── openai.yaml             # 展示元数据与默认提示
+└── references/
+    ├── intent.md               # 按需加载：最小意图 4 要素访谈与一页纸模板
+    ├── concise-prd.md          # 默认加载：通用功能 PRD（EARS + AC-x + 存量兼容）
+    ├── ai-prd.md               # 叠加加载：AI/Agent 专属补充规范（HITL、预算、EVAL-x）
+    └── full-prd.md             # 按需加载：主 PRD（产品总纲、全局规则 G-x 与索引）</code></pre>
+
+      <figure>
+        <img src="assets/03-skill-architecture.jpg" alt="prd-go Skill 三层架构与按需加载关系" loading="lazy" class="zoomable" />
+        <figcaption>prd-go Skill 三层架构与按需加载关系</figcaption>
+      </figure>
+
+      <p>写普通数字产品功能时，AI 只加载 <code>concise-prd.md</code>；涉及大模型或 Agent 能力时，再自动叠加加载 <code>ai-prd.md</code>。</p>
+
+      <p><strong>四是极简的常驻 <code>description</code>。</strong> <code>SKILL.md</code> 头部的 <code>description</code> 每轮对话都会常驻上下文，因此只保留“核心能力 + 触发语境 + 负向边界”，不写入内部执行步骤和文件路由，既不稀释常驻注意力，也减少漏触发和误触发。</p>
+
+      <p>整套执行链路可以用一张图看清：</p>
+
+      <figure>
+        <img src="assets/04-runtime-flow.jpg" alt="prd-go 运行流程：意图对齐、按需加载、自检交付" loading="lazy" class="zoomable" />
+        <figcaption>prd-go 运行流程：意图对齐、按需加载、自检交付</figcaption>
+      </figure>
+
+      <h2>二. 实测看看 <code>prd-go</code> 写出来的效果</h2>
+
+      <p>光说理念不够直观，直接拿两个日常高频场景跑一遍，看它实际怎么工作、产出什么质量。</p>
+
+      <h3>场景 1：只有一句模糊想法，看它会不会瞎编</h3>
+
+      <p>平时灵感刚冒出来，往往只有一句话。把下面这句直接发给装好 <code>prd-go</code> 的 Agent：</p>
+
+      <blockquote><p><code>/prd-go 帮我写个 AI 客服转人工的 PRD</code></p></blockquote>
+
+      <p>它没有顺着半句话硬写三千字，而是直接拦下来，只加载 <code>intent.md</code> 抛出 2 个最影响方案和验收边界的问题，还附上了推荐选项，回一句「1A 2A」就能进入正式编写：</p>
+
+      <figure>
+        <img src="assets/06-demo-intent-gate.jpg" alt="模糊想法触发意图门禁：只追问 2 个关键问题并给推荐选项" loading="lazy" class="zoomable" />
+        <figcaption>模糊想法触发意图门禁：只追问 2 个关键问题并给推荐选项</figcaption>
+      </figure>
+
+      <h3>场景 2：复杂 AI 功能闭环，看完整 PRD 全貌</h3>
+
+      <p>再看一个真实业务里偏复杂的 AI 需求，直接把口语化的背景和规则丢给它：</p>
+
+      <blockquote><p><code>/prd-go 帮我写一份功能 PRD：企业知识库 AI 问答与自动报修助手。员工查 IT 制度和提报修工单总要来回切系统，希望在统一对话窗口里基于当前租户已发布知识库作答，相似度 ≥ 0.75 带来源引用，&lt; 0.75 拒答并引导转人工。帮员工提交 IT 报修工单属于外部写入，提交前必须展示摘要由员工点击确认，提交后 5 分钟内支持一键撤回。单次最多调用 3 步工具，首字响应 ≤ 3 秒，超时 10 秒自动降级并展示人工入口。本期不做语音和图片输入。</code></p></blockquote>
+
+      <p>它自动叠加了 <code>concise-prd.md</code> 和 <code>ai-prd.md</code>，一次性输出完整的交付契约全貌：</p>
+
+      <figure>
+        <img src="assets/07-demo-ai-prd-full.jpg" alt="企业知识库 AI 问答与自动报修助手 PRD 全貌" loading="lazy" class="zoomable" />
+        <figcaption>企业知识库 AI 问答与自动报修助手 PRD 全貌（点击可放大查看细节）</figcaption>
+      </figure>
+
+      <p>顶部是 Obsidian 和 Agent 都能秒读的 YAML 属性卡片，正文用 EARS 把正常流、5 分钟撤回状态和 10 秒超时异常拆得清清楚楚，底部把确定性验收（<code>AC-1</code> 到 <code>AC-10</code>）与 AI 质量评测样例（<code>EVAL-1</code> 到 <code>EVAL-5</code>）分开交付。不管是研发同事接手，还是直接交给 AI 编程助手写代码跑测试，拿到这份文档基本不用再反复拉会确认。</p>
+
+      <h2>三. 人和 AI 怎么分工写 PRD</h2>
+
+      <p>别指望丢一句话进去，AI 就能直接吐出一份不用改就能发的终稿。把判断权全交给 AI，最后吃亏的一定是产品本身。</p>
+
+      <p>更稳妥的分工，是把“整理和查漏”交给 AI，把“取舍和拍板”留给自己：</p>
+
+      <p><strong>适合交给 AI 的部分</strong>：</p>
+      <ul>
+        <li>用 4 要素反问，把模糊想法里的隐性假设暴露出来；</li>
+        <li>把聊天记录、会议纪要和原型里的已确认事实，整理成结构化表格和 EARS 规则；</li>
+        <li>写完主流程后，按 <code>While</code> 状态、<code>If...then</code> 异常和 <code>Where</code> 配置做一轮边界扫描，揪出模糊表述。</li>
+      </ul>
+
+      <p><strong>必须由人亲自拍板的部分</strong>：</p>
+      <ul>
+        <li>划定本期坚决不做什么（Non-goals），控制需求范围不膨胀；</li>
+        <li>判断哪些高风险外部动作（发消息、删数据、扣费）必须停下来让用户确认；</li>
+        <li>在技术成本、交付周期和用户体验冲突时，定下最终优先级和底线。</li>
+      </ul>
+
+      <p>AI 可以很快生成上百条格式工整的 EARS 规则，但它不知道你的用户真正介意什么，也不知道团队当下最不能出什么事故。</p>
+
+      <figure>
+        <img src="assets/05-human-ai-division.jpg" alt="人决定边界与取舍，AI 负责整理与查漏" loading="lazy" class="zoomable" />
+        <figcaption>人决定边界与取舍，AI 负责整理与查漏</figcaption>
+      </figure>
+
+      <h2>写在最后</h2>
+
+      <p>AI 在画界面和写代码，以及做测试、出文档等执行工作上的能力还会继续变强。执行越容易，把要解决什么问题，边界和底线在哪，以及怎么算做好了定义清楚，反而越重要。归根结底，只有把需求文档写清楚了，后面的开发协作才能顺畅推进，也才能真正谈得上流程自动化和高质量交付。</p>
+
+      <p>把 <code>prd-go</code> 开源出来，就是希望大家能更快更好地写完 PRD，少在格式和返工上耗精力，把时间留给创意和思考，把精力花在想清楚需求和业务本身上。</p>
+
+      <div class="cta-card">
+        <p><strong>GitHub 开源地址</strong>：<a href="https://github.com/pherehouse/phereSkills" target="_blank" rel="noopener">https://github.com/pherehouse/phereSkills</a></p>
+        <p>如果对你有帮助，欢迎去 GitHub 点个 Star，也欢迎点赞、在看、转发，或者在评论区聊聊你现在是怎么用 AI 写 PRD 的。我们，下次再见。</p>
+      </div>
+    </main>
+
+    <footer class="footer">prd-go · AI-Native PRD Skill</footer>
   </div>
 
-  <!-- 正文复制区：全部内联 CSS + 绝对 HTTPS 图片地址，支持企微 / 公众号图文一次粘贴 -->
-  <div class="article-stage">
-    <div class="article-stage-head">
-      <span>正文预览区（677px 公众号排版 · 全内联样式 · HTTPS 图片链接）</span>
-      <span>可直接点上方按钮，或手动框选正文复制</span>
-    </div>
-
-    <section id="copy-root" style="font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', Arial, sans-serif; color: #2C3A4B; font-size: 15px; line-height: 1.8; letter-spacing: 0.3px;">
-
-      <!-- 主标题 -->
-      <section style="margin: 0 0 18px 0; text-align: center;">
-        <p style="margin: 0; font-size: 22px; font-weight: bold; color: #0D2B52; line-height: 1.4; letter-spacing: 0.5px;">
-          JMC版本更新通知
-        </p>
-        <p style="margin: 8px auto 0; width: 48px; height: 3px; background-color: #1677FF; border-radius: 2px;"></p>
-      </section>
-
-      <!-- 导语卡片 -->
-      <section style="background-color: #F4F8FF; border-left: 4px solid #1677FF; border-radius: 6px; padding: 14px 16px; margin: 0 0 22px 0;">
-        <p style="margin: 0; font-size: 15px; line-height: 1.75; color: #1E2D40;">
-          <strong style="color: #0D2B52;">JMC Lingbot</strong> 将于 <strong style="color: #1677FF;">2026 年 12 月 11 日（周五）12:00–13:00</strong> 进行版本升级，升级期间可能出现短暂服务中断或响应异常，请大家尽量避开该时段使用。
-        </p>
-      </section>
-
-      <!-- 一、更新时间 -->
-      <section style="margin: 0 0 24px 0;">
-        <p style="margin: 0 0 12px 0; padding-bottom: 8px; border-bottom: 1px solid #E8EFF8; font-size: 17px; font-weight: bold; color: #0D2B52; line-height: 1.4;">
-          <span style="display: inline-block; width: 4px; height: 16px; background-color: #1677FF; border-radius: 2px; vertical-align: -2px; margin-right: 8px;"></span>🕐 一、更新时间
-        </p>
-        <section style="background-color: #F7FAFF; border: 1px solid #D8E7FF; border-radius: 8px; padding: 14px 16px;">
-          <p style="margin: 0 0 6px 0; font-size: 16px; font-weight: bold; color: #1677FF; line-height: 1.5;">
-            2026 年 12 月 11 日（周五）12:00–13:00
-          </p>
-          <p style="margin: 0; font-size: 14px; color: #4A5B70; line-height: 1.7;">
-            升级期间可能出现短暂服务中断或响应异常，请大家尽量避开该时段使用。
-          </p>
-        </section>
-      </section>
-
-      <!-- 二、本次更新内容 -->
-      <section style="margin: 0 0 26px 0;">
-        <p style="margin: 0 0 14px 0; padding-bottom: 8px; border-bottom: 1px solid #E8EFF8; font-size: 17px; font-weight: bold; color: #0D2B52; line-height: 1.4;">
-          <span style="display: inline-block; width: 4px; height: 16px; background-color: #1677FF; border-radius: 2px; vertical-align: -2px; margin-right: 8px;"></span>✨ 二、本次更新内容
-        </p>
-
-        <!-- 更新项 1 -->
-        <section style="background-color: #FAFCFF; border: 1px solid #E6EEF8; border-radius: 8px; padding: 14px 16px; margin: 0 0 14px 0;">
-          <p style="margin: 0 0 8px 0; font-size: 15px; font-weight: bold; color: #0D2B52; line-height: 1.5;">
-            <span style="display: inline-block; background-color: #1677FF; color: #FFFFFF; font-size: 12px; font-weight: bold; padding: 1px 7px; border-radius: 4px; margin-right: 7px; vertical-align: 1px;">01</span>新增「产物中心」，历史成果集中查找与复用
-          </p>
-          <p style="margin: 0 0 12px 0; font-size: 14.5px; color: #37475A; line-height: 1.75;">
-            左侧栏新增「产物中心」入口，自动汇总对话中生成的文档、网页、图片、音视频等文件，不再需要一条条翻找历史记录。支持按类型筛选和关键词搜索，可随时在线预览、收藏、下载或回到原对话，还能一键「添加到任务」，直接带着已有成果开启新对话继续完善。
-          </p>
-          <p style="margin: 0; text-align: center;">
-            <img id="img-artifact" crossorigin="anonymous" src="https://pherehouse.github.io/tempsite/assets/r6-artifact-center.png" alt="产物中心界面示意" style="max-width: 100%; height: auto; display: block; margin: 0 auto; border-radius: 6px; border: 1px solid #DFE8F5;" />
-          </p>
-          <p style="margin: 6px 0 0 0; text-align: center; font-size: 12px; color: #7C8BA1;">
-            ▲ 左侧栏进入「产物中心」，按类型筛选或搜索历史成果
-          </p>
-        </section>
-
-        <!-- 更新项 2 -->
-        <section style="background-color: #FAFCFF; border: 1px solid #E6EEF8; border-radius: 8px; padding: 14px 16px; margin: 0 0 12px 0;">
-          <p style="margin: 0 0 6px 0; font-size: 15px; font-weight: bold; color: #0D2B52; line-height: 1.5;">
-            <span style="display: inline-block; background-color: #1677FF; color: #FFFFFF; font-size: 12px; font-weight: bold; padding: 1px 7px; border-radius: 4px; margin-right: 7px; vertical-align: 1px;">02</span>新增「输入草稿」，离开页面不怕丢内容
-          </p>
-          <p style="margin: 0; font-size: 14.5px; color: #37475A; line-height: 1.75;">
-            在已有对话或新对话中写了一半的文字、上传到一半的文件都会自动暂存。无论是临时切去其他对话查资料、进产物中心找文件，还是刷新页面后返回，原有内容都会完整保留，回来就能接着编辑和发送，省去重复输入和重新上传的麻烦。
-          </p>
-        </section>
-
-        <!-- 更新项 3 -->
-        <section style="background-color: #FAFCFF; border: 1px solid #E6EEF8; border-radius: 8px; padding: 14px 16px; margin: 0 0 12px 0;">
-          <p style="margin: 0 0 6px 0; font-size: 15px; font-weight: bold; color: #0D2B52; line-height: 1.5;">
-            <span style="display: inline-block; background-color: #1677FF; color: #FFFFFF; font-size: 12px; font-weight: bold; padding: 1px 7px; border-radius: 4px; margin-right: 7px; vertical-align: 1px;">03</span>新增「长对话提醒」，让回答更聚焦
-          </p>
-          <p style="margin: 0; font-size: 14.5px; color: #37475A; line-height: 1.75;">
-            当同一个普通对话聊得较长（达到 50 轮、60 轮）时，输入框上方会出现轻提醒，提示你可根据需要开启新对话，减少过长历史内容带来的干扰、让后续回答更聚焦；若当前话题仍需延续，也可直接忽略或关闭提醒继续对话，不打断工作节奏。
-          </p>
-        </section>
-
-        <!-- 更新项 4 -->
-        <section style="background-color: #FAFCFF; border: 1px solid #E6EEF8; border-radius: 8px; padding: 14px 16px; margin: 0 0 12px 0;">
-          <p style="margin: 0 0 6px 0; font-size: 15px; font-weight: bold; color: #0D2B52; line-height: 1.5;">
-            <span style="display: inline-block; background-color: #1677FF; color: #FFFFFF; font-size: 12px; font-weight: bold; padding: 1px 7px; border-radius: 4px; margin-right: 7px; vertical-align: 1px;">04</span>已发送文件支持预览与下载，对照核对更省心
-          </p>
-          <p style="margin: 0; font-size: 14.5px; color: #37475A; line-height: 1.75;">
-            你在对话中上传并发送的文件，现在点击即可直接在线预览或下载保存。回看历史任务时，原始资料与 AI 回复可以随时对照核对，想再次使用也不必回本地文件夹翻找。
-          </p>
-        </section>
-
-        <!-- 更新项 5 -->
-        <section style="background-color: #FAFCFF; border: 1px solid #E6EEF8; border-radius: 8px; padding: 14px 16px; margin: 0;">
-          <p style="margin: 0 0 6px 0; font-size: 15px; font-weight: bold; color: #0D2B52; line-height: 1.5;">
-            <span style="display: inline-block; background-color: #1677FF; color: #FFFFFF; font-size: 12px; font-weight: bold; padding: 1px 7px; border-radius: 4px; margin-right: 7px; vertical-align: 1px;">05</span>录音转录支持 MP4 上传，视频语音也能直接转纪要
-          </p>
-          <p style="margin: 0; font-size: 14.5px; color: #37475A; line-height: 1.75;">
-            现在在录音转录中可直接上传 MP4 视频文件，系统会自动提取其中的语音内容进行转写与总结（仅识别视频中的语音，不识别视频画面）。整理会议录屏、线上培训回放时，无需再手动导出音频文件，一步即可生成文字纪要。
-          </p>
-        </section>
-      </section>
-
-      <!-- 三、问题反馈与交流 -->
-      <section style="margin: 0 0 22px 0;">
-        <p style="margin: 0 0 12px 0; padding-bottom: 8px; border-bottom: 1px solid #E8EFF8; font-size: 17px; font-weight: bold; color: #0D2B52; line-height: 1.4;">
-          <span style="display: inline-block; width: 4px; height: 16px; background-color: #1677FF; border-radius: 2px; vertical-align: -2px; margin-right: 8px;"></span>💬 三、问题反馈与交流
-        </p>
-
-        <p style="margin: 0 0 16px 0; font-size: 15px; color: #2C3A4B; line-height: 1.75;">
-          欢迎大家积极使用 <strong style="color: #0D2B52;">JMC Lingbot</strong>！使用过程中如遇到问题或有改进建议，欢迎通过以下方式反馈。
-        </p>
-
-        <!-- 1. 复制会话 ID -->
-        <p style="margin: 0 0 8px 0; font-size: 15px; font-weight: bold; color: #0D2B52;">
-          1. 复制会话 ID，方便问题排查
-        </p>
-        <p style="margin: 0 0 12px 0; font-size: 14.5px; color: #37475A; line-height: 1.75;">
-          如在对话过程中遇到问题，可通过左侧会话菜单点击对应对话右侧的「更多（⋮）」按钮，选择「复制会话ID」，并在反馈时提供，便于我们快速定位和排查问题。
-        </p>
-
-        <p style="margin: 0 0 6px 0; text-align: center;">
-          <img id="img-step1" crossorigin="anonymous" src="https://pherehouse.github.io/tempsite/assets/r6-copy-step1.png" alt="复制会话 ID 步骤 1" style="max-width: 320px; width: 100%; height: auto; display: block; margin: 0 auto; border-radius: 6px; border: 1px solid #DFE8F5;" />
-        </p>
-        <p style="margin: 0 0 14px 0; text-align: center; font-size: 12px; color: #7C8BA1;">
-          步骤 1：点击左侧对应对话右侧的「更多（⋮）」按钮
-        </p>
-
-        <p style="margin: 0 0 6px 0; text-align: center;">
-          <img id="img-step2" crossorigin="anonymous" src="https://pherehouse.github.io/tempsite/assets/r6-copy-step2.png" alt="复制会话 ID 步骤 2" style="max-width: 320px; width: 100%; height: auto; display: block; margin: 0 auto; border-radius: 6px; border: 1px solid #DFE8F5;" />
-        </p>
-        <p style="margin: 0 0 18px 0; text-align: center; font-size: 12px; color: #7C8BA1;">
-          步骤 2：在展开菜单中选择「复制会话ID」
-        </p>
-
-        <!-- 2. 加入用户交流群 -->
-        <p style="margin: 0 0 8px 0; font-size: 15px; font-weight: bold; color: #0D2B52;">
-          2. 加入用户交流群
-        </p>
-        <p style="margin: 0 0 12px 0; font-size: 14.5px; color: #37475A; line-height: 1.75;">
-          欢迎扫描下方二维码，加入 <strong style="color: #0D2B52;">JMC Lingbot 企业微信用户交流群</strong>，交流使用经验、反馈问题及改进建议。
-        </p>
-
-        <section style="text-align: center; background-color: #FAFCFF; border: 1px solid #E6EEF8; border-radius: 8px; padding: 16px; margin: 0 0 16px 0;">
-          <p style="margin: 0;">
-            <img id="img-qr" crossorigin="anonymous" src="https://pherehouse.github.io/tempsite/assets/r6-group-qr.jpg" alt="JMC Lingbot 企业微信用户交流群二维码" style="width: 196px; max-width: 100%; height: auto; display: block; margin: 0 auto; border-radius: 4px;" />
-          </p>
-          <p style="margin: 8px 0 0 0; font-size: 12px; color: #7C8BA1;">
-            扫码加入 JMC Lingbot 企业微信用户交流群
-          </p>
-        </section>
-
-        <!-- 反馈邮箱 -->
-        <section style="background-color: #F4F8FF; border-radius: 6px; padding: 12px 16px; margin: 0 0 16px 0;">
-          <p style="margin: 0; font-size: 14.5px; color: #1E2D40;">
-            <strong style="color: #0D2B52;">📧 反馈邮箱：</strong><a href="mailto:lingbot@jmc.com.cn" style="color: #1677FF; text-decoration: underline; font-weight: bold;">lingbot@jmc.com.cn</a>
-          </p>
-        </section>
-
-        <p style="margin: 0 0 6px 0; font-size: 14.5px; color: #37475A; line-height: 1.75;">
-          我们将持续关注大家的使用反馈，不断优化产品功能与体验。
-        </p>
-        <p style="margin: 0 0 14px 0; font-size: 14.5px; color: #37475A; line-height: 1.75;">
-          感谢大家的理解与支持！
-        </p>
-        <p style="margin: 0; text-align: right; font-size: 15px; font-weight: bold; color: #0D2B52;">
-          JMC Lingbot 团队
-        </p>
-      </section>
-
-    </section>
+  <div class="lightbox" id="lightbox" aria-hidden="true">
+    <img id="lightboxImg" src="" alt="" />
   </div>
-</div>
 
-<div id="toast" class="toast"></div>
+  <script>
+    // Reading progress bar
+    const bar = document.getElementById("progressBar");
+    window.addEventListener("scroll", () => {
+      const h = document.documentElement;
+      const pct = (h.scrollTop / (h.scrollHeight - h.clientHeight || 1)) * 100;
+      bar.style.width = Math.min(100, Math.max(0, pct)) + "%";
+    }, { passive: true });
 
-<script>
-  function showToast(msg, duration = 3000) {
-    const el = document.getElementById('toast');
-    el.textContent = msg;
-    el.classList.add('show');
-    clearTimeout(window.__toastTimer);
-    window.__toastTimer = setTimeout(() => el.classList.remove('show'), duration);
-  }
-
-  function buildCopyContainer(includeCover) {
-    const wrapper = document.createElement('section');
-    if (includeCover) {
-      const coverP = document.createElement('p');
-      coverP.setAttribute('style', 'margin: 0 0 18px 0; text-align: center;');
-      const coverImg = document.createElement('img');
-      coverImg.src = 'https://pherehouse.github.io/tempsite/assets/r6-cover.png';
-      coverImg.alt = 'JMC LingBot R6 版本更新通知封面';
-      coverImg.setAttribute('style', 'max-width: 100%; height: auto; display: block; margin: 0 auto; border-radius: 8px;');
-      coverP.appendChild(coverImg);
-      wrapper.appendChild(coverP);
-    }
-    const clone = document.getElementById('copy-root').cloneNode(true);
-    clone.removeAttribute('id');
-    clone.querySelectorAll('img').forEach(img => {
-      img.removeAttribute('id');
-      img.removeAttribute('crossorigin');
-    });
-    wrapper.appendChild(clone);
-    return wrapper;
-  }
-
-  function fallbackCopyElement(el) {
-    const host = document.createElement('div');
-    host.style.position = 'fixed';
-    host.style.left = '0';
-    host.style.top = '0';
-    host.style.opacity = '0.01';
-    host.style.pointerEvents = 'none';
-    host.style.zIndex = '-1';
-    host.style.background = '#FFFFFF';
-    host.appendChild(el);
-    document.body.appendChild(host);
-    const range = document.createRange();
-    range.selectNodeContents(host);
-    const sel = window.getSelection();
-    sel.removeAllRanges();
-    sel.addRange(range);
-    let ok = false;
-    try {
-      ok = document.execCommand('copy');
-    } catch (e) {
-      ok = false;
-    }
-    sel.removeAllRanges();
-    document.body.removeChild(host);
-    return ok;
-  }
-
-  async function copyArticle(includeCover) {
-    const container = buildCopyContainer(includeCover);
-    const htmlStr = container.innerHTML;
-    const plainStr = container.innerText.trim();
-    const label = includeCover ? '全文（含封面与全部图片）' : '正文（含样式与全部图片）';
-
-    if (navigator.clipboard && window.ClipboardItem) {
+    // Copy install command
+    const copyBtn = document.getElementById("copyBtn");
+    const installPrompt = document.getElementById("installPrompt").textContent;
+    copyBtn.addEventListener("click", async () => {
       try {
-        await navigator.clipboard.write([
-          new ClipboardItem({
-            'text/html': new Blob([htmlStr], { type: 'text/html' }),
-            'text/plain': new Blob([plainStr], { type: 'text/plain' })
-          })
-        ]);
-        showToast('✅ 已复制' + label + '，直接到企微编辑器按 Cmd+V 即可');
-        return;
-      } catch (err) {
-        // fallback below
+        await navigator.clipboard.writeText(installPrompt);
+        copyBtn.textContent = "已复制";
+        setTimeout(() => { copyBtn.textContent = "复制指令"; }, 1800);
+      } catch {
+        copyBtn.textContent = "请手动复制";
       }
-    }
-
-    if (fallbackCopyElement(container)) {
-      showToast('✅ 已复制' + label + '，直接到企微编辑器按 Cmd+V 即可');
-    } else {
-      showToast('复制受浏览器限制，请在下方正文区手动框选复制');
-    }
-  }
-
-  async function copyPlainText() {
-    const text = document.getElementById('copy-root').innerText.trim();
-    await navigator.clipboard.writeText(text);
-    showToast('已复制纯文本');
-  }
-
-  function imageToPngBlob(imgEl) {
-    return new Promise((resolve, reject) => {
-      const canvas = document.createElement('canvas');
-      canvas.width = imgEl.naturalWidth;
-      canvas.height = imgEl.naturalHeight;
-      const ctx = canvas.getContext('2d');
-      ctx.drawImage(imgEl, 0, 0);
-      canvas.toBlob((blob) => {
-        if (blob) resolve(blob);
-        else reject(new Error('toBlob failed'));
-      }, 'image/png');
     });
-  }
 
-  async function copySingleImage(imgId, label) {
-    const imgEl = document.getElementById(imgId);
-    if (!imgEl) return;
-    try {
-      const blob = await imageToPngBlob(imgEl);
-      await navigator.clipboard.write([new ClipboardItem({ 'image/png': blob })]);
-      showToast('✅ 已复制「' + label + '」原生 PNG，按 Cmd+V 即可粘贴');
-    } catch (err) {
-      showToast('请右键该图片选择「复制图片」');
-    }
-  }
-</script>
+    // Image zoom lightbox
+    const lightbox = document.getElementById("lightbox");
+    const lightboxImg = document.getElementById("lightboxImg");
+    document.querySelectorAll(".zoomable").forEach((img) => {
+      img.addEventListener("click", () => {
+        lightboxImg.src = img.src;
+        lightboxImg.alt = img.alt;
+        lightbox.classList.add("open");
+      });
+    });
+    lightbox.addEventListener("click", () => {
+      lightbox.classList.remove("open");
+    });
+  </script>
 </body>
 </html>
